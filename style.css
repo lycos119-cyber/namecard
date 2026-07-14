@@ -1,0 +1,626 @@
+/* ==========================================================================
+   CSS Design System & Variables (Modern Dark & Glassmorphism)
+   ========================================================================== */
+:root {
+    /* Color Palette */
+    --bg-dark: #070913;
+    --card-bg: rgba(15, 22, 42, 0.45);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-tertiary: #64748b;
+    
+    /* Samsung Brand Colors & Accent Gradients */
+    --accent-blue: #0A58CA;
+    --accent-cyan: #00F2FE;
+    --accent-indigo: #6366f1;
+    --gradient-primary: linear-gradient(135deg, #1A73E8 0%, #00F2FE 100%);
+    --gradient-glow: radial-gradient(circle, rgba(26, 115, 232, 0.15) 0%, rgba(0, 242, 254, 0.05) 50%, rgba(0, 0, 0, 0) 100%);
+    
+    /* Status Ring */
+    --status-online: #10b981;
+    
+    /* Contact Specific Accents */
+    --phone-accent: #00f2fe;
+    --email-accent: #ff7b72;
+    --web-accent: #3b82f6;
+    
+    /* Fonts */
+    --font-sans: 'Outfit', 'Inter', 'Noto Sans KR', sans-serif;
+    
+    /* Animation System */
+    --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-quick: all 0.2s ease;
+}
+
+/* ==========================================================================
+   Base Styles & Reset
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-box: border-box;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 24px 16px;
+    position: relative;
+}
+
+/* ==========================================================================
+   Background Animated Orbs
+   ========================================================================== */
+.bg-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.bg-glow-1 {
+    top: -10%;
+    left: -10%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(26, 115, 232, 0.3) 0%, rgba(99, 102, 241, 0.1) 70%, rgba(0,0,0,0) 100%);
+    animation: floatOrb 12s infinite alternate ease-in-out;
+}
+
+.bg-glow-2 {
+    bottom: -10%;
+    right: -10%;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(0, 242, 254, 0.25) 0%, rgba(26, 115, 232, 0.08) 70%, rgba(0,0,0,0) 100%);
+    animation: floatOrb 15s infinite alternate-reverse ease-in-out;
+}
+
+.bg-glow-3 {
+    top: 40%;
+    left: 30%;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(0, 242, 254, 0.05) 70%, rgba(0,0,0,0) 100%);
+    animation: floatOrb 18s infinite alternate ease-in-out 2s;
+}
+
+@keyframes floatOrb {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        transform: translate(40px, -40px) scale(1.15);
+    }
+}
+
+/* ==========================================================================
+   Card Container (Glassmorphism Core)
+   ========================================================================== */
+.card-container {
+    width: 100%;
+    max-width: 375px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border-radius: 28px;
+    padding: 36px 24px 28px 24px;
+    box-shadow: 
+        0 4px 30px rgba(0, 0, 0, 0.4),
+        inset 0 1px 1px rgba(255, 255, 255, 0.1),
+        inset 0 0 20px rgba(26, 115, 232, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+    animation: cardEntrance 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cardEntrance {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.98);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Add a glowing accent line at the top */
+.card-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 20%;
+    right: 20%;
+    height: 1.5px;
+    background: var(--gradient-primary);
+    filter: blur(0.5px);
+    border-radius: 0 0 8px 8px;
+}
+
+/* ==========================================================================
+   Profile Section
+   ========================================================================== */
+.profile-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+/* Avatar Wrapper & Glowing Status Ring */
+.avatar-wrapper {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    padding: 4px;
+    background: linear-gradient(135deg, rgba(26, 115, 232, 0.7) 0%, rgba(0, 242, 254, 0.7) 100%);
+    box-shadow: 
+        0 8px 24px rgba(0, 242, 254, 0.2),
+        inset 0 2px 4px rgba(255, 255, 255, 0.2);
+    margin-bottom: 20px;
+    transition: var(--transition-smooth);
+}
+
+.avatar-wrapper:hover {
+    transform: rotate(5deg) scale(1.04);
+}
+
+.avatar-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    background-color: #1e293b;
+    border: 3px solid #0f172a;
+}
+
+/* Active Status Pulse Dot */
+.status-indicator {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: var(--status-online);
+    border: 3px solid #0b0f19;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    animation: pulseDot 2s infinite;
+}
+
+@keyframes pulseDot {
+    0% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    }
+}
+
+/* Name & Corporate Titles */
+.name-container {
+    margin-bottom: 12px;
+}
+
+.ko-name {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+    margin-bottom: 2px;
+}
+
+.en-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.divider {
+    width: 32px;
+    height: 3px;
+    background: var(--gradient-primary);
+    margin: 12px auto;
+    border-radius: 2px;
+}
+
+.company-title {
+    font-size: 0.95rem;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    align-items: center;
+}
+
+.company {
+    font-weight: 600;
+    color: #3b82f6; /* Modern Blue */
+}
+
+.department {
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+/* Slogan Badge (Capsule Tag) */
+.badge-container {
+    margin-top: 4px;
+}
+
+.slogan-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(26, 115, 232, 0.08);
+    border: 1px solid rgba(26, 115, 232, 0.2);
+    color: #60a5fa;
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: -0.2px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+.badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--accent-cyan);
+    box-shadow: 0 0 8px var(--accent-cyan);
+}
+
+/* ==========================================================================
+   Contact Links Section
+   ========================================================================== */
+.contact-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+/* Interactive Card-like Row */
+.contact-item {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 16px;
+    padding: 12px 16px;
+    text-decoration: none;
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0) 100%);
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+}
+
+.contact-item:hover::before {
+    transform: translateX(100%);
+}
+
+.contact-item:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 
+        0 8px 20px rgba(0, 0, 0, 0.2),
+        inset 0 1px 1px rgba(255, 255, 255, 0.05);
+}
+
+/* Highlight Hover Colors based on Item Type */
+#btn-phone:hover {
+    border-color: rgba(0, 242, 254, 0.25);
+    box-shadow: 0 8px 20px rgba(0, 242, 254, 0.06);
+}
+
+#btn-email:hover {
+    border-color: rgba(255, 123, 114, 0.25);
+    box-shadow: 0 8px 20px rgba(255, 123, 114, 0.06);
+}
+
+#btn-web:hover {
+    border-color: rgba(59, 130, 246, 0.25);
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.06);
+}
+
+/* Icon Design */
+.icon-wrapper {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 14px;
+    transition: var(--transition-quick);
+}
+
+.icon-wrapper svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Dynamic Icon Backgrounds */
+.phone-icon {
+    background: rgba(0, 242, 254, 0.08);
+    color: var(--phone-accent);
+    border: 1px solid rgba(0, 242, 254, 0.15);
+}
+
+.email-icon {
+    background: rgba(255, 123, 114, 0.08);
+    color: var(--email-accent);
+    border: 1px solid rgba(255, 123, 114, 0.15);
+}
+
+.web-icon {
+    background: rgba(59, 130, 246, 0.08);
+    color: var(--web-accent);
+    border: 1px solid rgba(59, 130, 246, 0.15);
+}
+
+/* Icon scaling on hover */
+.contact-item:hover .icon-wrapper {
+    transform: scale(1.05);
+}
+
+#btn-phone:hover .phone-icon {
+    background: rgba(0, 242, 254, 0.15);
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+}
+
+#btn-email:hover .email-icon {
+    background: rgba(255, 123, 114, 0.15);
+    box-shadow: 0 0 10px rgba(255, 123, 114, 0.2);
+}
+
+#btn-web:hover .web-icon {
+    background: rgba(59, 130, 246, 0.15);
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.2);
+}
+
+/* Labels & Values */
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    text-align: left;
+}
+
+.contact-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+}
+
+.contact-value {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    letter-spacing: -0.1px;
+}
+
+.font-uppercase {
+    text-transform: uppercase;
+}
+
+/* Small chevron on the right */
+.arrow-wrapper {
+    color: var(--text-tertiary);
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: var(--transition-smooth);
+}
+
+.arrow-wrapper svg {
+    width: 16px;
+    height: 16px;
+}
+
+.contact-item:hover .arrow-wrapper {
+    opacity: 1;
+    transform: translateX(0);
+    color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Action Buttons Section
+   ========================================================================== */
+.actions-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+/* Base button style */
+.action-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    border: none;
+    font-family: var(--font-sans);
+    transition: var(--transition-smooth);
+}
+
+.btn-icon {
+    width: 16px;
+    height: 16px;
+}
+
+/* Primary Button (Samsung Blue Gradient style) */
+.primary-btn {
+    background: var(--gradient-primary);
+    color: #070913; /* Contrast color */
+    box-shadow: 0 4px 15px rgba(26, 115, 232, 0.25);
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+        0 8px 25px rgba(26, 115, 232, 0.4),
+        0 0 0 3px rgba(26, 115, 232, 0.2);
+}
+
+.primary-btn:active {
+    transform: translateY(0);
+}
+
+/* Secondary Button (Glass outline style) */
+.secondary-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+}
+
+.secondary-btn:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+.secondary-btn:active {
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.card-footer {
+    width: 100%;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.brand-text {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--text-tertiary);
+    margin-bottom: 4px;
+}
+
+.copyright {
+    font-size: 0.62rem;
+    color: #475569;
+}
+
+/* ==========================================================================
+   Toast Notification style
+   ========================================================================== */
+.toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translate(-50%, 100px);
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+}
+
+.toast.show {
+    transform: translate(-50%, 0);
+    opacity: 1;
+}
+
+/* ==========================================================================
+   Responsive Adjustments (Small screen optimization)
+   ========================================================================== */
+@media (max-height: 667px) {
+    /* Optimization for smaller devices like iPhone SE */
+    body {
+        padding: 12px 8px;
+    }
+    .card-container {
+        padding: 24px 20px 20px 20px;
+        border-radius: 20px;
+    }
+    .avatar-wrapper {
+        width: 90px;
+        height: 90px;
+        margin-bottom: 12px;
+    }
+    .profile-section {
+        margin-bottom: 18px;
+    }
+    .ko-name {
+        font-size: 1.4rem;
+    }
+    .contact-section {
+        margin-bottom: 20px;
+        gap: 8px;
+    }
+    .contact-item {
+        padding: 10px 14px;
+    }
+    .icon-wrapper {
+        width: 34px;
+        height: 34px;
+    }
+    .icon-wrapper svg {
+        width: 15px;
+        height: 15px;
+    }
+    .action-btn {
+        padding: 12px;
+    }
+}
